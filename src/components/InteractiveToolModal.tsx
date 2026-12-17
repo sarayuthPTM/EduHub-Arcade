@@ -18,22 +18,22 @@ export const InteractiveToolModal: React.FC<InteractiveToolModalProps> = ({ tool
   if (!tool) return null;
 
   return (
-    <div className="fixed inset-0 z-[9999] flex flex-col bg-slate-950/95 backdrop-blur-xl text-white">
+    <div className="fixed inset-0 z-[9999] flex flex-col bg-gradient-to-br from-sky-50/95 via-white/95 to-fuchsia-50/95 dark:from-slate-950/95 dark:via-slate-950/95 dark:to-indigo-950/95 backdrop-blur-xl text-slate-800 dark:text-white">
       {/* Top Header */}
-      <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800/80 bg-slate-900/60">
+      <div className="flex items-center justify-between px-6 py-4 border-b border-indigo-200/70 dark:border-slate-800/80 bg-white/80 dark:bg-slate-900/60 backdrop-blur-md">
         <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 font-bold">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-cyan-400/20 to-fuchsia-400/20 text-indigo-600 dark:text-indigo-400 border border-cyan-300/60 dark:border-indigo-500/30 font-bold">
             🎮
           </span>
           <div>
-            <h2 className="text-lg font-black text-white">{tool.name}</h2>
-            <p className="text-xs text-indigo-300/80 font-medium">{tool.category} • เครื่องมืออินเตอร์แอคทีฟสำหรับห้องเรียน</p>
+            <h2 className="text-lg font-black text-slate-800 dark:text-white">{tool.name}</h2>
+            <p className="text-xs text-cyan-600 dark:text-indigo-300/80 font-medium">{tool.category} • เครื่องมืออินเตอร์แอคทีฟสำหรับห้องเรียน</p>
           </div>
         </div>
 
         <button
           onClick={onClose}
-          className="flex items-center gap-2 bg-rose-600 hover:bg-rose-700 text-white px-5 py-2.5 rounded-full font-bold text-xs shadow-lg transition-all hover:scale-105 active:scale-95"
+          className="flex items-center gap-2 bg-rose-500 hover:bg-rose-600 text-white px-5 py-2.5 rounded-full font-bold text-xs shadow-lg transition-all hover:scale-105 active:scale-95"
         >
           <X className="h-4 w-4" />
           <span>ปิดเครื่องมือ</span>
@@ -89,13 +89,13 @@ function InteractiveTimer() {
   return (
     <div className="flex flex-col items-center justify-center max-w-lg w-full text-center space-y-8 animate-in fade-in">
       {/* Timer Circle Display */}
-      <div className="relative flex items-center justify-center w-72 h-72 rounded-full border-8 border-slate-800 bg-slate-900/80 shadow-2xl">
+      <div className="relative flex items-center justify-center w-72 h-72 rounded-full border-8 border-indigo-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/80 shadow-2xl">
         <svg className="absolute inset-0 w-full h-full -rotate-90">
           <circle
             cx="144"
             cy="144"
             r="132"
-            className="stroke-indigo-500 transition-all duration-1000"
+            className="stroke-cyan-500 dark:stroke-indigo-500 transition-all duration-1000"
             strokeWidth="12"
             fill="transparent"
             strokeDasharray={2 * Math.PI * 132}
@@ -104,10 +104,10 @@ function InteractiveTimer() {
           />
         </svg>
         <div className="flex flex-col items-center z-10">
-          <span className="font-mono text-6xl sm:text-7xl font-black tracking-tight text-white">
+          <span className="font-mono text-6xl sm:text-7xl font-black tracking-tight text-slate-800 dark:text-white">
             {formatTime(seconds)}
           </span>
-          <span className="text-xs font-semibold uppercase tracking-widest text-indigo-400 mt-2">
+          <span className="text-xs font-semibold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mt-2">
             {isRunning ? 'กำลังจับเวลา...' : seconds === 0 ? 'หมดเวลา!' : 'พร้อมจับเวลา'}
           </span>
         </div>
@@ -120,7 +120,7 @@ function InteractiveTimer() {
           className={`flex items-center gap-2 px-8 py-4 rounded-2xl text-base font-bold shadow-xl transition-all hover:scale-105 active:scale-95 ${
             isRunning
               ? 'bg-amber-500 hover:bg-amber-600 text-white'
-              : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+              : 'bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 hover:opacity-95 text-white'
           }`}
         >
           {isRunning ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5" />}
@@ -132,7 +132,7 @@ function InteractiveTimer() {
             setIsRunning(false);
             setSeconds(initialSeconds);
           }}
-          className="flex items-center gap-2 px-6 py-4 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-base font-bold transition shadow-lg"
+          className="flex items-center gap-2 px-6 py-4 rounded-2xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-base font-bold transition shadow-md"
         >
           <RotateCcw className="h-5 w-5" />
           <span>รีเซ็ต</span>
@@ -145,7 +145,7 @@ function InteractiveTimer() {
           <button
             key={mins}
             onClick={() => setPreset(mins)}
-            className="px-4 py-2 rounded-xl bg-slate-800/80 hover:bg-indigo-600 border border-slate-700 hover:border-indigo-500 text-xs font-bold text-slate-300 hover:text-white transition shadow-sm"
+            className="px-4 py-2 rounded-xl bg-white/90 dark:bg-slate-800/80 hover:bg-indigo-600 dark:hover:bg-indigo-600 border border-indigo-200/80 dark:border-slate-700 hover:border-indigo-500 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-white transition shadow-sm"
           >
             {mins} นาที
           </button>
@@ -182,29 +182,29 @@ function InteractiveLottery() {
   return (
     <div className="flex flex-col items-center justify-center max-w-md w-full text-center space-y-6 animate-in fade-in">
       {/* Range inputs */}
-      <div className="flex items-center gap-4 bg-slate-900/80 border border-slate-800 p-4 rounded-2xl w-full justify-center text-xs">
+      <div className="flex items-center gap-4 bg-white/90 dark:bg-slate-900/80 border border-indigo-200/80 dark:border-slate-800 p-4 rounded-2xl w-full justify-center text-xs shadow-sm font-semibold">
         <span>เลขที่เริ่มต้น:</span>
         <input
           type="number"
           value={min}
           onChange={(e) => setMin(Number(e.target.value))}
-          className="w-16 bg-slate-800 border border-slate-700 text-center font-bold p-2 rounded-xl text-white"
+          className="w-16 bg-slate-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-center font-bold p-2 rounded-xl text-slate-800 dark:text-white"
         />
         <span>ถึงเลขที่:</span>
         <input
           type="number"
           value={max}
           onChange={(e) => setMax(Number(e.target.value))}
-          className="w-16 bg-slate-800 border border-slate-700 text-center font-bold p-2 rounded-xl text-white"
+          className="w-16 bg-slate-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-center font-bold p-2 rounded-xl text-slate-800 dark:text-white"
         />
       </div>
 
       {/* Lottery Ball Display */}
-      <div className="w-56 h-56 rounded-full border-8 border-indigo-500/40 bg-gradient-to-tr from-indigo-900 via-slate-900 to-indigo-950 flex flex-col items-center justify-center shadow-2xl relative">
-        <span className="text-7xl font-black text-amber-400 font-mono drop-shadow-lg">
+      <div className="w-56 h-56 rounded-full border-8 border-cyan-300/60 dark:border-indigo-500/40 bg-gradient-to-tr from-sky-100 via-white to-fuchsia-100 dark:from-indigo-900 dark:via-slate-900 dark:to-indigo-950 flex flex-col items-center justify-center shadow-2xl relative">
+        <span className="text-7xl font-black text-indigo-600 dark:text-amber-400 font-mono drop-shadow-sm">
           {picked !== null ? picked : '?'}
         </span>
-        <span className="text-xs text-indigo-300 mt-2 font-medium">
+        <span className="text-xs text-cyan-700 dark:text-indigo-300 mt-2 font-semibold">
           {isRolling ? 'กำลังหมุนสุ่ม...' : 'เลขที่ออก'}
         </span>
       </div>
@@ -212,18 +212,18 @@ function InteractiveLottery() {
       <button
         onClick={handleRoll}
         disabled={isRolling}
-        className="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 hover:from-indigo-500 hover:to-cyan-400 font-black text-lg shadow-xl shadow-indigo-500/20 transition-all hover:scale-102 active:scale-98 disabled:opacity-50"
+        className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 hover:opacity-95 text-white font-black text-lg shadow-xl shadow-indigo-500/20 transition-all hover:scale-102 active:scale-98 disabled:opacity-50"
       >
         {isRolling ? 'กำลังสุ่ม...' : '🎲 สุ่มเลขที่เดี๋ยวนี้!'}
       </button>
 
       {/* History */}
       {history.length > 0 && (
-        <div className="w-full bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 text-left">
-          <span className="text-xs font-bold text-slate-400 block mb-2">ประวัติเลขที่ออกล่าสุด:</span>
+        <div className="w-full bg-white/90 dark:bg-slate-900/60 p-4 rounded-2xl border border-indigo-200/70 dark:border-slate-800/80 text-left shadow-sm">
+          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 block mb-2">ประวัติเลขที่ออกล่าสุด:</span>
           <div className="flex flex-wrap gap-2">
             {history.map((num, i) => (
-              <span key={i} className="px-3 py-1 rounded-lg bg-indigo-950 text-indigo-300 font-mono font-bold text-xs border border-indigo-800">
+              <span key={i} className="px-3 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono font-bold text-xs border border-indigo-200 dark:border-indigo-800">
                 {num}
               </span>
             ))}
@@ -269,7 +269,7 @@ function InteractiveWheel() {
         <div className="w-0 h-0 border-l-[15px] border-l-transparent border-r-[15px] border-r-transparent border-t-[30px] border-t-rose-500 z-20 -mb-4 drop-shadow-md" />
 
         <div
-          className="w-72 h-72 sm:w-80 sm:h-80 rounded-full border-8 border-slate-800 shadow-2xl relative overflow-hidden transition-transform duration-4000 cubic-bezier(0.1, 0.9, 0.2, 1)"
+          className="w-72 h-72 sm:w-80 sm:h-80 rounded-full border-8 border-white dark:border-slate-800 shadow-2xl relative overflow-hidden transition-transform duration-4000 cubic-bezier(0.1, 0.9, 0.2, 1)"
           style={{ transform: `rotate(${rotation}deg)` }}
         >
           {names.map((name, i) => {
@@ -296,26 +296,26 @@ function InteractiveWheel() {
         <button
           onClick={spin}
           disabled={isSpinning}
-          className="mt-6 px-10 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 font-black text-lg shadow-xl hover:scale-105 active:scale-95 transition disabled:opacity-50"
+          className="mt-6 px-10 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 hover:opacity-95 text-white font-black text-lg shadow-xl hover:scale-105 active:scale-95 transition disabled:opacity-50"
         >
           {isSpinning ? '🎡 กำลังหมุน...' : '🎡 หมุนวงล้อ!'}
         </button>
 
         {winner && (
-          <div className="mt-4 p-4 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 font-bold text-lg animate-bounce">
-            🎉 ผู้โชคดีคือ: <span className="text-white text-2xl font-black">{winner}</span>
+          <div className="mt-4 p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-500/20 border border-emerald-300 dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-300 font-bold text-lg animate-bounce">
+            🎉 ผู้โชคดีคือ: <span className="text-emerald-950 dark:text-white text-2xl font-black">{winner}</span>
           </div>
         )}
       </div>
 
       {/* Name Input Box */}
-      <div className="w-full lg:w-72 bg-slate-900/80 p-5 rounded-3xl border border-slate-800 text-left">
-        <label className="block text-xs font-bold text-slate-300 mb-2">รายชื่อนักเรียน (บรรทัดละ 1 คน):</label>
+      <div className="w-full lg:w-72 bg-white/90 dark:bg-slate-900/80 p-5 rounded-3xl border border-indigo-200/80 dark:border-slate-800 text-left shadow-md">
+        <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">รายชื่อนักเรียน (บรรทัดละ 1 คน):</label>
         <textarea
           rows={10}
           value={namesText}
           onChange={(e) => setNamesText(e.target.value)}
-          className="w-full p-3 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-white focus:outline-none focus:border-indigo-500 resize-none"
+          className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-white focus:outline-none focus:border-cyan-400 dark:focus:border-indigo-500 resize-none"
         />
         <span className="text-[11px] text-slate-500 mt-1 block">มีรายชื่อทั้งหมด: {names.length} คน</span>
       </div>
@@ -377,18 +377,18 @@ function InteractiveDragonMeter() {
           {isLoud ? '🐲🔥' : '🐉'}
         </div>
 
-        <span className={`text-2xl font-black mt-4 ${isLoud ? 'text-rose-400' : 'text-emerald-400'}`}>
+        <span className={`text-2xl font-black mt-4 ${isLoud ? 'text-rose-500 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
           {isLoud ? '⚠️ เสียงดังเกินไปแล้ว! มังกรพ่นไฟ!' : '😊 ห้องเรียนเงียบสงบ ดีมากครับ'}
         </span>
       </div>
 
       {/* Volume Bar */}
-      <div className="w-full bg-slate-900 p-6 rounded-3xl border border-slate-800 space-y-3">
-        <div className="flex justify-between text-xs font-bold text-slate-400">
+      <div className="w-full bg-white/90 dark:bg-slate-900 p-6 rounded-3xl border border-indigo-200/80 dark:border-slate-800 space-y-3 shadow-md">
+        <div className="flex justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
           <span>ระดับเสียง: {volume}%</span>
           <span>เกณฑ์เสียงดัง: 50%</span>
         </div>
-        <div className="w-full h-8 rounded-full bg-slate-800 overflow-hidden p-1 border border-slate-700">
+        <div className="w-full h-8 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden p-1 border border-slate-200 dark:border-slate-700">
           <div
             className={`h-full rounded-full transition-all duration-150 ${
               isLoud ? 'bg-gradient-to-r from-amber-500 to-rose-600' : 'bg-gradient-to-r from-emerald-500 to-cyan-500'
@@ -442,12 +442,12 @@ function InteractivePopsicle() {
       </button>
 
       <div className="w-full text-left">
-        <label className="text-xs font-bold text-slate-400 mb-1 block">แก้ไขรายชื่อนักเรียนในกระบอก:</label>
+        <label className="text-xs font-bold text-slate-600 dark:text-slate-400 mb-1 block">แก้ไขรายชื่อนักเรียนในกระบอก:</label>
         <textarea
           value={namesText}
           onChange={(e) => setNamesText(e.target.value)}
           rows={3}
-          className="w-full bg-slate-900 border border-slate-700 rounded-xl p-3 text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+          className="w-full bg-white/90 dark:bg-slate-900 border border-indigo-200 dark:border-slate-700 rounded-xl p-3 text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:border-cyan-400 dark:focus:border-indigo-500 shadow-sm"
           placeholder="รายชื่อนักเรียน (1 คนต่อ 1 บรรทัด)"
         />
       </div>
@@ -484,12 +484,12 @@ function InteractiveRaceTimer() {
 
   return (
     <div className="flex flex-col items-center justify-center max-w-xl w-full text-center space-y-6 animate-in fade-in">
-      <h3 className="text-xl font-bold text-amber-400">🏁 เกมแข่งขันวิ่งตัวการ์ตูน</h3>
+      <h3 className="text-xl font-bold text-amber-600 dark:text-amber-400">🏁 เกมแข่งขันวิ่งตัวการ์ตูน</h3>
 
-      <div className="w-full bg-slate-900/90 p-6 rounded-3xl border border-slate-800 space-y-4 text-left">
+      <div className="w-full bg-white/90 dark:bg-slate-900/90 p-6 rounded-3xl border border-indigo-200/80 dark:border-slate-800 space-y-4 text-left shadow-md">
         {racers.map((name, i) => (
-          <div key={i} className="relative h-12 bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 flex items-center px-4">
-            <span className="text-xs font-bold text-slate-400 z-10 w-28 truncate">{name}</span>
+          <div key={i} className="relative h-12 bg-sky-50 dark:bg-slate-800 rounded-2xl overflow-hidden border border-indigo-100 dark:border-slate-700 flex items-center px-4">
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-400 z-10 w-28 truncate">{name}</span>
             <div
               className="absolute text-3xl transition-all duration-100 ease-linear"
               style={{ left: `${Math.min(85, positions[i])}%` }}
@@ -501,15 +501,15 @@ function InteractiveRaceTimer() {
       </div>
 
       {winner !== null && (
-        <div className="p-4 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold text-lg animate-bounce">
-          🏆 ผู้ชนะคือ: <span className="text-white text-2xl font-black">{racers[winner]}</span>!
+        <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-500/20 border border-amber-300 dark:border-amber-500/40 text-amber-700 dark:text-amber-300 font-bold text-lg animate-bounce">
+          🏆 ผู้ชนะคือ: <span className="text-amber-950 dark:text-white text-2xl font-black">{racers[winner]}</span>!
         </div>
       )}
 
       <button
         onClick={startRace}
         disabled={isRacing}
-        className="px-10 py-3.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-lg shadow-xl transition disabled:opacity-50"
+        className="px-10 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 hover:opacity-95 text-white font-black text-lg shadow-xl transition disabled:opacity-50"
       >
         {isRacing ? 'กำลังวิ่งแข่ง...' : '🚩 ปล่อยตัวนักวิ่ง!'}
       </button>
@@ -536,23 +536,23 @@ function InteractiveGroupSorter() {
   return (
     <div className="flex flex-col lg:flex-row gap-8 max-w-4xl w-full text-center">
       {/* Input */}
-      <div className="w-full lg:w-72 bg-slate-900/80 p-5 rounded-3xl border border-slate-800 text-left space-y-4">
+      <div className="w-full lg:w-72 bg-white/90 dark:bg-slate-900/80 p-5 rounded-3xl border border-indigo-200/80 dark:border-slate-800 text-left space-y-4 shadow-md">
         <div>
-          <label className="block text-xs font-bold text-slate-300 mb-2">รายชื่อนักเรียน:</label>
+          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">รายชื่อนักเรียน:</label>
           <textarea
             rows={8}
             value={namesText}
             onChange={(e) => setNamesText(e.target.value)}
-            className="w-full p-3 rounded-xl bg-slate-800 border border-slate-700 text-xs font-medium text-white focus:outline-none focus:border-indigo-500 resize-none"
+            className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-xs font-medium text-slate-800 dark:text-white focus:outline-none focus:border-cyan-400 dark:focus:border-indigo-500 resize-none"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-bold text-slate-300 mb-1">จำนวนกลุ่มที่ต้องการ:</label>
+          <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">จำนวนกลุ่มที่ต้องการ:</label>
           <select
             value={numGroups}
             onChange={(e) => setNumGroups(Number(e.target.value))}
-            className="w-full p-2.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white"
+            className="w-full p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 text-xs font-bold text-slate-800 dark:text-white"
           >
             {[2, 3, 4, 5, 6, 8].map((g) => (
               <option key={g} value={g}>{g} กลุ่ม</option>
@@ -562,7 +562,7 @@ function InteractiveGroupSorter() {
 
         <button
           onClick={makeGroups}
-          className="w-full py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 font-bold text-sm text-white shadow-lg transition"
+          className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 hover:opacity-95 font-bold text-sm text-white shadow-lg transition"
         >
           ✨ สุ่มแบ่งกลุ่ม
         </button>
@@ -571,15 +571,15 @@ function InteractiveGroupSorter() {
       {/* Result Groups */}
       <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
         {groups.map((group, idx) => (
-          <div key={idx} className="bg-slate-900/80 p-5 rounded-3xl border border-indigo-500/30 text-left space-y-2">
-            <h4 className="font-black text-indigo-400 text-sm flex items-center justify-between">
+          <div key={idx} className="bg-white/90 dark:bg-slate-900/80 p-5 rounded-3xl border border-cyan-200/80 dark:border-indigo-500/30 text-left space-y-2 shadow-sm">
+            <h4 className="font-black text-indigo-600 dark:text-indigo-400 text-sm flex items-center justify-between">
               <span>กลุ่มที่ {idx + 1}</span>
               <span className="text-xs text-slate-500">({group.length} คน)</span>
             </h4>
-            <ul className="divide-y divide-slate-800 text-xs text-slate-200">
+            <ul className="divide-y divide-slate-100 dark:divide-slate-800 text-xs text-slate-700 dark:text-slate-200">
               {group.map((name, i) => (
                 <li key={i} className="py-1.5 flex items-center gap-2">
-                  <span className="w-4 h-4 rounded-full bg-indigo-600/30 text-indigo-300 flex items-center justify-center text-[10px] font-bold">
+                  <span className="w-4 h-4 rounded-full bg-indigo-100 dark:bg-indigo-600/30 text-indigo-700 dark:text-indigo-300 flex items-center justify-center text-[10px] font-bold">
                     {i + 1}
                   </span>
                   <span>{name}</span>
@@ -603,25 +603,25 @@ function InteractiveScoreboard() {
     <div className="flex flex-col items-center justify-center max-w-2xl w-full text-center space-y-8 animate-in fade-in">
       <div className="grid grid-cols-2 gap-6 w-full">
         {/* Home */}
-        <div className="bg-slate-900 p-6 rounded-3xl border-2 border-indigo-500/40 shadow-2xl flex flex-col items-center">
-          <span className="text-sm font-black text-indigo-400 uppercase tracking-widest mb-2">HOME (ทีมสีฟ้า)</span>
-          <span className="font-mono text-7xl sm:text-8xl font-black text-white my-4">{homeScore}</span>
+        <div className="bg-white/95 dark:bg-slate-900 p-6 rounded-3xl border-2 border-cyan-300/80 dark:border-indigo-500/40 shadow-xl flex flex-col items-center">
+          <span className="text-sm font-black text-cyan-600 dark:text-indigo-400 uppercase tracking-widest mb-2">HOME (ทีมสีฟ้า)</span>
+          <span className="font-mono text-7xl sm:text-8xl font-black text-slate-800 dark:text-white my-4">{homeScore}</span>
           <div className="flex gap-2">
             <button
               onClick={() => setHomeScore((s) => Math.max(0, s - 1))}
-              className="w-12 h-12 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xl flex items-center justify-center"
+              className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xl flex items-center justify-center"
             >
               -
             </button>
             <button
               onClick={() => setHomeScore((s) => s + 1)}
-              className="w-16 h-12 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-2xl flex items-center justify-center shadow-lg"
+              className="w-16 h-12 rounded-xl bg-cyan-500 dark:bg-indigo-600 hover:bg-cyan-600 dark:hover:bg-indigo-700 text-white font-bold text-2xl flex items-center justify-center shadow-lg"
             >
               +1
             </button>
             <button
               onClick={() => setHomeScore((s) => s + 2)}
-              className="w-12 h-12 rounded-xl bg-indigo-800 hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center"
+              className="w-12 h-12 rounded-xl bg-indigo-500 dark:bg-indigo-800 hover:bg-indigo-600 dark:hover:bg-indigo-700 text-white font-bold text-sm flex items-center justify-center"
             >
               +2
             </button>
@@ -629,25 +629,25 @@ function InteractiveScoreboard() {
         </div>
 
         {/* Away */}
-        <div className="bg-slate-900 p-6 rounded-3xl border-2 border-rose-500/40 shadow-2xl flex flex-col items-center">
-          <span className="text-sm font-black text-rose-400 uppercase tracking-widest mb-2">AWAY (ทีมสีแดง)</span>
-          <span className="font-mono text-7xl sm:text-8xl font-black text-white my-4">{awayScore}</span>
+        <div className="bg-white/95 dark:bg-slate-900 p-6 rounded-3xl border-2 border-rose-300/80 dark:border-rose-500/40 shadow-xl flex flex-col items-center">
+          <span className="text-sm font-black text-rose-500 dark:text-rose-400 uppercase tracking-widest mb-2">AWAY (ทีมสีแดง)</span>
+          <span className="font-mono text-7xl sm:text-8xl font-black text-slate-800 dark:text-white my-4">{awayScore}</span>
           <div className="flex gap-2">
             <button
               onClick={() => setAwayScore((s) => Math.max(0, s - 1))}
-              className="w-12 h-12 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xl flex items-center justify-center"
+              className="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xl flex items-center justify-center"
             >
               -
             </button>
             <button
               onClick={() => setAwayScore((s) => s + 1)}
-              className="w-16 h-12 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-2xl flex items-center justify-center shadow-lg"
+              className="w-16 h-12 rounded-xl bg-rose-500 dark:bg-rose-600 hover:bg-rose-600 dark:hover:bg-rose-700 text-white font-bold text-2xl flex items-center justify-center shadow-lg"
             >
               +1
             </button>
             <button
               onClick={() => setAwayScore((s) => s + 2)}
-              className="w-12 h-12 rounded-xl bg-rose-800 hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-center"
+              className="w-12 h-12 rounded-xl bg-pink-500 dark:bg-rose-800 hover:bg-pink-600 dark:hover:bg-rose-700 text-white font-bold text-sm flex items-center justify-center"
             >
               +2
             </button>
@@ -656,11 +656,11 @@ function InteractiveScoreboard() {
       </div>
 
       <div className="flex items-center gap-4">
-        <div className="flex items-center gap-2 bg-slate-900 border border-slate-700 px-4 py-2 rounded-xl">
-          <span className="text-amber-400 font-bold text-xs">ช่วง (PERIOD): {period}</span>
+        <div className="flex items-center gap-2 bg-white/90 dark:bg-slate-900 border border-amber-300/80 dark:border-slate-700 px-4 py-2 rounded-xl shadow-sm">
+          <span className="text-amber-600 dark:text-amber-400 font-bold text-xs">ช่วง (PERIOD): {period}</span>
           <button
             onClick={() => setPeriod((p) => (p >= 4 ? 1 : p + 1))}
-            className="px-2 py-1 bg-amber-500 hover:bg-amber-600 text-black font-bold rounded-lg text-xs"
+            className="px-2 py-1 bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold rounded-lg text-xs"
           >
             เปลี่ยนช่วง
           </button>
@@ -672,7 +672,7 @@ function InteractiveScoreboard() {
             setAwayScore(0);
             setPeriod(1);
           }}
-          className="px-6 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 transition"
+          className="px-6 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 transition shadow-sm"
         >
           รีเซ็ตทั้งหมด
         </button>

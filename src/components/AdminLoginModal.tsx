@@ -31,22 +31,22 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md">
-      <div className="relative w-full max-w-sm rounded-3xl border border-slate-700 bg-slate-900 p-6 text-white shadow-2xl">
+    <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-slate-900/45 dark:bg-slate-950/80 backdrop-blur-md">
+      <div className="relative w-full max-w-sm rounded-3xl border border-cyan-200/80 dark:border-slate-700 bg-white/95 dark:bg-slate-900 p-6 text-slate-800 dark:text-white shadow-2xl">
         <button
           onClick={onClose}
-          className="absolute right-4 top-4 rounded-xl p-1 text-slate-400 hover:bg-slate-800 hover:text-white transition"
+          className="absolute right-4 top-4 rounded-xl p-1 text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-white transition"
         >
           <X className="h-5 w-5" />
         </button>
 
         <div className="flex flex-col items-center text-center">
-          <div className="w-14 h-14 rounded-2xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center mb-4">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-400/20 via-indigo-500/20 to-fuchsia-400/20 text-indigo-600 dark:text-indigo-400 border border-cyan-300/60 dark:border-indigo-500/30 flex items-center justify-center mb-4">
             <ShieldCheck className="h-7 w-7" />
           </div>
 
           <h3 className="text-xl font-bold mb-1">เข้าสู่ระบบผู้ดูแล (Admin)</h3>
-          <p className="text-xs text-slate-400 mb-5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mb-5">
             กรุณาระบุรหัสผ่าน Admin PIN เพื่อเข้าสู่แผงควบคุม
           </p>
 
@@ -62,11 +62,11 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
               }}
               autoFocus
               placeholder="••••"
-              className="w-full rounded-2xl border border-slate-700 bg-slate-800/90 px-4 py-3 text-center text-2xl font-bold tracking-[0.4em] text-white focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 transition"
+              className="w-full rounded-2xl border border-indigo-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/90 px-4 py-3 text-center text-2xl font-bold tracking-[0.4em] text-slate-800 dark:text-white focus:border-cyan-400 dark:focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-cyan-400/25 dark:focus:ring-indigo-500 transition"
             />
 
             {error && (
-              <div className="flex items-center justify-center gap-1.5 text-xs text-rose-400">
+              <div className="flex items-center justify-center gap-1.5 text-xs text-rose-500 dark:text-rose-400 font-semibold">
                 <AlertCircle className="h-3.5 w-3.5" />
                 <span>{error}</span>
               </div>
@@ -76,13 +76,13 @@ export const AdminLoginModal: React.FC<AdminLoginModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 rounded-xl border border-slate-700 bg-slate-800 py-2.5 text-xs font-bold text-slate-300 hover:bg-slate-700 transition"
+                className="flex-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 py-2.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
               >
                 ยกเลิก
               </button>
               <button
                 type="submit"
-                className="flex-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 py-2.5 text-xs font-bold text-white shadow-lg transition"
+                className="flex-1 rounded-xl bg-gradient-to-r from-cyan-500 via-indigo-500 to-fuchsia-500 hover:opacity-95 py-2.5 text-xs font-bold text-white shadow-lg shadow-indigo-500/25 transition"
               >
                 เข้าสู่ระบบ
               </button>
