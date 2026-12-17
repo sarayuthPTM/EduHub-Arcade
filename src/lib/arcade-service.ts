@@ -6,6 +6,7 @@ const ARCADE_LINKS_KEY = 'eduhub_arcade_links';
 const USAGE_STATS_KEY = 'eduhub_arcade_usage_stats';
 const TOTAL_VISITS_KEY = 'eduhub_arcade_total_visits';
 const RECENT_LOGS_KEY = 'eduhub_arcade_recent_logs';
+const GAMES_3D_MIGRATION_KEY = 'eduhub_arcade_3d_games_v2_migrated';
 
 export const defaultIllustrationsMap: Record<string, string> = {
   'tool-timer': toolIllustrations.timer,
@@ -16,6 +17,12 @@ export const defaultIllustrationsMap: Record<string, string> = {
   'tool-race-timer': toolIllustrations.capybara,
   'tool-group-sort': toolIllustrations.groups,
   'tool-scoreboard': toolIllustrations.scoreboard,
+  'game-dice-3d': toolIllustrations.dice3d,
+  'game-buzzer-light': toolIllustrations.buzzer,
+  'game-quiz-tiles': toolIllustrations.quizTiles,
+  'game-memory-3d': toolIllustrations.memory3d,
+  'game-speed-math': toolIllustrations.speedMath,
+  'game-flashcard-3d': toolIllustrations.flashcard3d,
   'game-wordwall': toolIllustrations.wordwall,
   'game-quizizz': toolIllustrations.quizizz,
   'game-liveworksheets': toolIllustrations.liveworksheets,
@@ -24,7 +31,7 @@ export const defaultIllustrationsMap: Record<string, string> = {
 };
 
 export const defaultArcadeLinks: ArcadeLink[] = [
-  // --- เครื่องมือครู (Classroom Tools from Image 2) ---
+  // --- เครื่องมือครู (Classroom Tools) ---
   {
     id: 'tool-timer',
     category: 'เครื่องมือครู',
@@ -129,8 +136,92 @@ export const defaultArcadeLinks: ArcadeLink[] = [
     target: '_self',
     access: 'ทั่วไป',
   },
+  {
+    id: 'game-dice-3d',
+    category: 'เครื่องมือครู',
+    name: 'ลูกเต๋า 3D & เหรียญเสี่ยงทาย',
+    desc: 'ทอยลูกเต๋า 3 มิติ 1–6 ลูกพร้อมผลรวมแต้ม และโยนเหรียญหัว-ก้อย 3D สำหรับเกมสุ่มในชั้นเรียน',
+    url: 'builtin://game-dice-3d',
+    icon: 'casino',
+    coverImage: toolIllustrations.dice3d,
+    copyUrl: '',
+    status: 'เปิด',
+    target: '_self',
+    access: 'ทั่วไป',
+    badge: 'มาใหม่ 3D',
+  },
+  {
+    id: 'game-buzzer-light',
+    category: 'เครื่องมือครู',
+    name: 'ปุ่มกด Buzzer & ไฟจราจรคุมห้อง',
+    desc: 'ปุ่มกดชิงสิทธิ์ตอบคำถาม 2–4 ทีมพร้อมเสียงติ๊งต่อง และไฟจราจร 3 สีคุมเสียง/เวลาห้องเรียน',
+    url: 'builtin://game-buzzer-light',
+    icon: 'notifications_active',
+    coverImage: toolIllustrations.buzzer,
+    copyUrl: '',
+    status: 'เปิด',
+    target: '_self',
+    access: 'ทั่วไป',
+    badge: 'มาใหม่ 3D',
+  },
 
   // --- เกมเพื่อการเรียนรู้ (Learning Games) ---
+  {
+    id: 'game-quiz-tiles',
+    category: 'เกมเพื่อการเรียนรู้',
+    name: 'เปิดแผ่นป้ายตอบคำถาม 3D (Quiz Tiles)',
+    desc: 'เกมกระดานเปิดแผ่นป้ายสะสมคะแนนแข่งเป็นทีม ครูแก้ไขคำถาม-เฉลยเองได้ในคลิกเดียว',
+    url: 'builtin://game-quiz-tiles',
+    icon: 'sports_esports',
+    coverImage: toolIllustrations.quizTiles,
+    copyUrl: '',
+    status: 'เปิด',
+    target: '_self',
+    access: 'ทั่วไป',
+    badge: 'ยอดนิยม',
+  },
+  {
+    id: 'game-memory-3d',
+    category: 'เกมเพื่อการเรียนรู้',
+    name: 'เกมจับคู่ความจำ 3D (Memory Match)',
+    desc: 'พลิกการ์ด 3 มิติจับคู่คำศัพท์ สูตรคณิตศาสตร์ วิทยาศาสตร์ หรือใส่คู่คำของครูเองได้ทันที',
+    url: 'builtin://game-memory-3d',
+    icon: 'style',
+    coverImage: toolIllustrations.memory3d,
+    copyUrl: '',
+    status: 'เปิด',
+    target: '_self',
+    access: 'ทั่วไป',
+    badge: 'มาใหม่ 3D',
+  },
+  {
+    id: 'game-speed-math',
+    category: 'เกมเพื่อการเรียนรู้',
+    name: 'เกมคิดเลขเร็ว 3D ท้าประลอง',
+    desc: 'สุ่มโจทย์ + - × ÷ เลือกได้ 3 ระดับชั้น จับเวลา 45 วินาที พร้อมโบนัส Combo Streak',
+    url: 'builtin://game-speed-math',
+    icon: 'calculate',
+    coverImage: toolIllustrations.speedMath,
+    copyUrl: '',
+    status: 'เปิด',
+    target: '_self',
+    access: 'ทั่วไป',
+    badge: 'แนะนำ',
+  },
+  {
+    id: 'game-flashcard-3d',
+    category: 'เกมเพื่อการเรียนรู้',
+    name: 'การ์ดคำศัพท์ & ใบ้คำ 3D (Flashcard)',
+    desc: 'การ์ดพลิก 3 มิติสำหรับทบทวนคำศัพท์ สำนวนไทย เกมใบ้คำหน้าห้อง และเพิ่มชุดคำของครูเองได้',
+    url: 'builtin://game-flashcard-3d',
+    icon: 'menu_book',
+    coverImage: toolIllustrations.flashcard3d,
+    copyUrl: '',
+    status: 'เปิด',
+    target: '_self',
+    access: 'ทั่วไป',
+    badge: 'มาใหม่ 3D',
+  },
   {
     id: 'game-wordwall',
     category: 'เกมเพื่อการเรียนรู้',
@@ -201,16 +292,48 @@ export const defaultArcadeLinks: ArcadeLink[] = [
 export function loadArcadeLinks(): ArcadeLink[] {
   try {
     const saved = localStorage.getItem(ARCADE_LINKS_KEY);
-    if (!saved) return defaultArcadeLinks;
+    if (!saved) {
+      localStorage.setItem(GAMES_3D_MIGRATION_KEY, '1');
+      return defaultArcadeLinks;
+    }
     const parsed = JSON.parse(saved);
     if (Array.isArray(parsed) && parsed.length > 0) {
-      // Migrate old Unsplash images to clean vector SVG illustrations
-      return parsed.map((item) => {
-        if (item.id && defaultIllustrationsMap[item.id] && (!item.coverImage || item.coverImage.includes('unsplash.com'))) {
-          return { ...item, coverImage: defaultIllustrationsMap[item.id] };
+      // Upgrade built-in flat SVG cover art to 3D v2 illustrations (preserving user-uploaded photos/URLs)
+      let migrated = parsed.map((item: ArcadeLink) => {
+        if (item.id && defaultIllustrationsMap[item.id]) {
+          const isOldFlatSvg =
+            !item.coverImage ||
+            item.coverImage.includes('unsplash.com') ||
+            (item.coverImage.startsWith('data:image/svg+xml') && !item.coverImage.includes('data-3d="v2"'));
+          if (isOldFlatSvg) {
+            return { ...item, coverImage: defaultIllustrationsMap[item.id] };
+          }
         }
         return item;
       });
+
+      // One-time injection of the 6 new 3D classroom games for existing users
+      if (!localStorage.getItem(GAMES_3D_MIGRATION_KEY)) {
+        const existingIds = new Set(migrated.map((item: ArcadeLink) => item.id));
+        const newBuiltinIds = [
+          'game-dice-3d',
+          'game-buzzer-light',
+          'game-quiz-tiles',
+          'game-memory-3d',
+          'game-speed-math',
+          'game-flashcard-3d',
+        ];
+        const toAdd = defaultArcadeLinks.filter(
+          (item) => newBuiltinIds.includes(item.id) && !existingIds.has(item.id)
+        );
+        if (toAdd.length > 0) {
+          migrated = [...migrated, ...toAdd];
+        }
+        localStorage.setItem(GAMES_3D_MIGRATION_KEY, '1');
+        localStorage.setItem(ARCADE_LINKS_KEY, JSON.stringify(migrated));
+      }
+
+      return migrated;
     }
     return defaultArcadeLinks;
   } catch (e) {
@@ -581,6 +704,9 @@ export function checkLinkHealth(url?: string, target?: string): { status: 'healt
     return { status: 'error', label: 'ไม่มี URL' };
   }
   const trimmed = url.trim();
+  if (trimmed.startsWith('builtin://')) {
+    return { status: 'healthy', label: 'เกม 3D ในตัวระบบ (พร้อมใช้งาน)' };
+  }
   try {
     const parsed = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
     if (parsed.protocol === 'http:') {

@@ -133,7 +133,7 @@ export const App: React.FC = () => {
   const formatUrl = (url?: string) => {
     if (!url) return '';
     const trimmed = url.trim();
-    if (/^(https?:\/\/|\/|#|mailto:|tel:)/i.test(trimmed)) return trimmed;
+    if (/^(https?:\/\/|builtin:\/\/|\/|#|mailto:|tel:)/i.test(trimmed)) return trimmed;
     return `https://${trimmed}`;
   };
 
@@ -150,8 +150,8 @@ export const App: React.FC = () => {
     }
 
     // 2. If target is _self:
-    // Only open the built-in interactive tool modal if it is one of the built-in IDs
-    // AND the URL has NOT been customized by the user!
+    // Open the built-in 3D interactive modal if this ID is a built-in tool/game
+    // AND the URL has NOT been customized to a different external URL!
     const defaultToolUrls = [
       'https://www.online-stopwatch.com/classroom-timers/',
       'https://www.classtools.net/fruit_machine/',
@@ -163,10 +163,29 @@ export const App: React.FC = () => {
       'https://keepthescore.com/',
     ];
 
+    const builtInIds = [
+      'tool-timer',
+      'tool-lottery',
+      'tool-wheel',
+      'tool-dragon-meter',
+      'tool-popsicle',
+      'tool-race-timer',
+      'tool-group-sort',
+      'tool-scoreboard',
+      'game-dice-3d',
+      'game-buzzer-light',
+      'game-quiz-tiles',
+      'game-memory-3d',
+      'game-speed-math',
+      'game-flashcard-3d',
+    ];
+
     const isUnchangedDefaultTool =
       link.id &&
-      link.id.startsWith('tool-') &&
-      (!link.url || defaultToolUrls.includes(link.url.trim()));
+      builtInIds.includes(link.id) &&
+      (!link.url ||
+        link.url.trim().startsWith('builtin://') ||
+        defaultToolUrls.includes(link.url.trim()));
 
     if (isUnchangedDefaultTool) {
       setActiveInteractiveTool(link);
